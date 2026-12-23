@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.1: exact biased-oracle collision frontier, extremal distributions have at most one partial atom",
+  "claim": "Selected theorem BiasedCollision.biased_oracle_collision_frontier (core Lean, imports []). Let w be the atom-weight list of an oracle output distribution with integer weights, every atom weight at most A>0, total weight W=sum w, collision mass sumsq w / W^2 for two independent samples, and phi A W=(W/A)*A^2+(W%A)^2. Then: (1) sumsq w <= phi A W; (2) phi A W <= A*W, so collision mass is at most phi A W/W^2 and at most the max-atom bound A/W, with the first bound strictly sharper unless A divides W; (3) equality in (1) holds iff at most one atom is partial, i.e. cntPartial A w<=1 where partial means weight neither 0 nor A, so extremal distributions are exactly q full atoms plus at most one remainder atom; (4) every phi A (q*A+r) with r<A is attained, by q full atoms and one atom of weight r. This is the exact classical collision frontier for a biased/truncated oracle output distribution with a capped atom, the nonuniform counterpart of the uniform-output T1.1 QROM collision rung: no distribution with max atom A/W can collide more often, and the extremizers are classified. Axioms: propext, Quot.sound; dependencies [].",
+  "novelty": "Triple dedup on 2026-12-14: (a) all 353 credited slugs on the research branch were listed; none contains biased, nonuniform, majorization, max-atom or collision-entropy, and the collision records are uniform-oracle QROM bounds/tightness (a1-qrom-collision-bound-capped, qrom-collision-bht-tightness, qrom-collision-multiplicity-hierarchy). (b) No bricks index file exists in the main/research trees (713 research files, zero paths matching brick). (c) GitHub search API over open+merged pq-theory PRs: 'biased random oracle collision', 'majorization extremal distribution collision', 'max atom collision probability' and the theorem name all return total 0. Closest prior work bounds collision probability for a uniform oracle or optimizes sponge tests; none gives the exact extremal collision mass under an atom cap or classifies the extremal distributions. The proof is a one-atom increment law phi A (W+x)-phi A W>=x^2 for x<=A with exact equality cases, inducted over the atom list. Two initially scouted families were dropped as competed by open PRs: WOTS+C two-signature reuse (#619) and leaky-capacity sponge (#1087).",
+  "prior_art": [
+    {
+      "reference": "research/submissions/a1-qrom-collision-bound-capped.json (credited, pq-theory research branch)",
+      "relationship": "Enrolled T1.1 uniform-oracle QROM collision bound C(q+2)^3/|Y|. This record is the exact nonuniform-output counterpart: capped-atom distributions, exact extremal mass phi and extremizer classification, no quantum queries."
+    },
+    {
+      "reference": "research/submissions/qrom-collision-bht-tightness.json (credited, pq-theory research branch)",
+      "relationship": "Tightness of the uniform QROM collision bound. Here tightness is distribution-side: the bound phi A W is attained for every q,r and equality forces at most one partial atom."
+    },
+    {
+      "reference": "research/submissions/qrom-collision-multiplicity-hierarchy.json (credited, pq-theory research branch)",
+      "relationship": "Multiplicity hierarchy for uniform-oracle collisions. This record varies the output distribution itself under an atom cap, a different axis with an exact extremal frontier."
+    }
+  ],
+  "research_direction": "Summit T1.1 QROM collision bound: exact nonuniform/biased oracle output collision frontier and extremal distributions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exhaustive Python enumeration of all atom-weight lists with A in 1..6, length at most 5 (34637 lists) verified sumsq<=phi, equality iff at most one partial atom, and phi<=A*W, suggesting the exact frontier proved here. Dedup searches as in novelty."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t11-biased-oracle-collision-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t11-biased-oracle-collision-frontier.json --lean under Policy v7; locally lean --trust=0 on the artifact source exits 0 and #print axioms gives propext, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6d5eb96f15452fA0Ca0cd86A807be63e1cb4fF52",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact atom-cap collision frontier and extremizer classification, wrote the core-Lean proof and record, and verified the finite cases by enumeration."
+  },
+  "limitations": "Classical two-sample collision mass for an integer-weight atom distribution with a capped atom; no quantum query bound is claimed and the QROM collision probability for a biased oracle is not derived. The result is the exact distribution-side frontier that any such bound must respect, with extremizers classified."
+}
